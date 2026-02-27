@@ -16,6 +16,7 @@ import { CerebrasTransformer } from "./cerebras.transformer";
 import { StreamOptionsTransformer } from "./streamoptions.transformer";
 import { OpenAITransformer } from "./openai.transformer";
 import { CustomParamsTransformer } from "./customparams.transformer";
+import { CustomHeadersTransformer } from "./customheaders.transformer";
 import { VercelTransformer } from "./vercel.transformer";
 import { OpenAIResponsesTransformer } from "./openai.responses.transformer";
 import { ForceReasoningTransformer } from "./forcereasoning.transformer"
@@ -39,6 +40,7 @@ export default {
   CerebrasTransformer,
   StreamOptionsTransformer,
   CustomParamsTransformer,
+  CustomHeadersTransformer,
   VercelTransformer,
   OpenAIResponsesTransformer,
   ForceReasoningTransformer

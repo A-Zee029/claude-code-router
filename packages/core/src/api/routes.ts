@@ -27,6 +27,21 @@ declare module "fastify" {
 }
 
 /**
+ * Merge config objects with proper header merging
+ * Ensures headers are merged correctly and handles undefined config
+ */
+function mergeConfigWithHeaders(
+  baseConfig: any,
+  newConfig: any | undefined
+): any {
+  return {
+    ...baseConfig,
+    ...(newConfig || {}),
+    headers: { ...(baseConfig.headers || {}), ...(newConfig?.headers || {}) },
+  };
+}
+
+/**
  * Main handler for transformer endpoints
  * Coordinates the entire request processing flow: validate provider, handle request transformers,
  * send request, handle response transformers, format response
@@ -248,7 +263,7 @@ async function processRequestTransformers(
       );
       if (transformIn.body) {
         requestBody = transformIn.body;
-        config = { ...config, ...transformIn.config };
+        config = mergeConfigWithHeaders(config, transformIn.config);
       } else {
         requestBody = transformIn;
       }
@@ -264,11 +279,17 @@ async function processRequestTransformers(
       ) {
         continue;
       }
-      requestBody = await modelTransformer.transformRequestIn(
+      const modelTransformIn = await modelTransformer.transformRequestIn(
         requestBody,
         provider,
         context
       );
+      if (modelTransformIn.body) {
+        requestBody = modelTransformIn.body;
+        config = mergeConfigWithHeaders(config, modelTransformIn.config);
+      } else {
+        requestBody = modelTransformIn;
+      }
     }
   }
 
